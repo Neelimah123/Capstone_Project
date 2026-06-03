@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student }} Evaluation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">AI Evaluator</div>
+
+        <nav class="menu">
+            <a href="/faculty">Dashboard</a>
+            <a href="/faculty/results" class="active">Student Results</a>
+            <a href="/faculty/analytics">Analytics</a>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="profile">
+                {{ session["username"] }}
+                <div class="dropdown">
+                    <a href="/faculty/results">Student Results</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h3>Evaluation Results for {{ student }}</h3>
+                <p>Detailed breakdown of the latest stored evaluation for this student.</p>
+            </div>
+
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Marks Obtained</th>
+                                <th>Max Marks</th>
+                                <th>Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in results %}
+                            <tr>
+                                <td>{{ row[0] }}</td>
+                                <td>
+                                    {% if row[3] is none or row[3] == "Not Attempted" %}
+                                    <span class="not-attempted">Not Attempted</span>
+                                    {% else %}
+                                    <b>{{ row[2] }}</b>
+                                    {% endif %}
+                                </td>
+                                <td>{{ row[1] }}</td>
+                                <td>
+                                    {% if row[3] is none or row[3] == "Not Attempted" %}
+                                    —
+                                    {% else %}
+                                    {{ row[3] }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="inline-actions" style="margin-top: 18px;">
+                    <a href="/faculty/results" class="btn btn-secondary">Back to Student List</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

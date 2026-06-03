@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">AI Evaluator</div>
+
+        <nav class="menu">
+            <a href="/student" class="active">Dashboard</a>
+            <a href="/student/results">My Results</a>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="profile">
+                {{ session["username"] }}
+                <div class="dropdown">
+                    <a href="/student/results">My Results</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h3>Student Dashboard</h3>
+                <p>Upload your answer sheets for evaluation and review the latest generated results from the sidebar.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Upload Answer Sheets</h3>
+                    <p>Upload the required answer PDFs and submit them for evaluation.</p>
+                </div>
+
+                {% if message %}
+                <div class="message-info">{{ message }}</div>
+                {% endif %}
+
+                <form action="/upload_answers" method="POST" enctype="multipart/form-data">
+                    <label for="answer_folder">Upload Answer PDFs</label>
+                    <input id="answer_folder" type="file" name="answer_folder" accept=".pdf" multiple required>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Upload and Evaluate</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

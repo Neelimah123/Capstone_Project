@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Submissions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">AI Evaluator</div>
+
+        <nav class="menu">
+            <a href="/faculty">Dashboard</a>
+            <a href="/faculty/results" class="active">Student Results</a>
+            <a href="/faculty/analytics">Analytics</a>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="profile">
+                {{ session["username"] }}
+                <div class="dropdown">
+                    <a href="/faculty">Dashboard</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h3>Student Submissions</h3>
+                <p>Select a student to view detailed evaluation results.</p>
+            </div>
+
+            <div class="card">
+                {% if students %}
+                <ul class="student-list">
+                    {% for s in students %}
+                    <li><a href="/faculty/results/{{ s[0] }}">{{ s[0] }}</a></li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-state">No student results are available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

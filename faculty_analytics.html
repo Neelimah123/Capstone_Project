@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">AI Evaluator</div>
+
+        <nav class="menu">
+            <a href="/faculty">Dashboard</a>
+            <a href="/faculty/results">Student Results</a>
+            <a href="/faculty/analytics" class="active">Analytics</a>
+        </nav>
+
+        <div class="logout">
+            <a href="/logout">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="profile">
+                {{ session["username"] }}
+                <div class="dropdown">
+                    <a href="/faculty">Dashboard</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h3>Performance Analytics</h3>
+                <p>Review question-wise averages and the student leaderboard.</p>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card chart-card">
+                    <h3>Average Score per Question</h3>
+                    <canvas id="avgScoreChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Top Performers Leaderboard</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student Username</th>
+                                <th>Total Marks</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in leaderboard %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ student.username }}</td>
+                                <td>{{ student.score }}</td>
+                                <td>{{ student.percentage }}%</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="analytics-data" data-question-labels='{{ question_labels | tojson | safe }}' data-question-averages='{{ question_averages | tojson | safe }}' style="display: none;"></div>
+
+<script>
+    const analyticsData = document.getElementById('analytics-data').dataset;
+    const questionLabels = JSON.parse(analyticsData.questionLabels);
+    const questionAverages = JSON.parse(analyticsData.questionAverages);
+
+    const ctxBar = document.getElementById('avgScoreChart').getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: questionLabels,
+            datasets: [{
+                label: 'Average Score (%)',
+                data: questionAverages,
+                backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                borderColor: 'rgba(37, 99, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: { display: true, text: 'Average Score per Question' }
+            },
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+</script>
+</body>
+</html>
